@@ -35,9 +35,11 @@ header p{margin:0;font-size:16px;max-width:36em}
 
 <style>
 nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;gap:4px;overflow-x:auto}
-nav a{flex:none;display:block;padding:12px 12px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav .wrap{display:flex;gap:0;overflow-x:auto}
+nav a{flex:none;display:block;padding:12px 7px;font-size:15px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
 nav a[aria-current=page]{color:var(--ink);border-color:var(--clay)}
+nav a .hl{display:inline-block;margin-block:-4px;padding:4px 10px;border-radius:999px;background:var(--sand);color:var(--clay)}
+nav a[aria-current=page] .hl{background:var(--clay);color:#fff}
 main{padding-block:22px 48px}
 .view[hidden]{display:none}
 h2{font-size:24px;line-height:1.2;margin:0 0 6px}
@@ -52,7 +54,7 @@ h3{font-size:18px;line-height:1.3;margin:0}
   <a href="#signals" data-v="signals">이 말이 들리면</a>
   <a href="#words" data-v="words">단어</a>
   <a href="#patterns" data-v="patterns">구문</a>
-  <a href="#quiz" data-v="quiz">퀴즈풀기</a>
+  <a href="#quiz" data-v="quiz"><span class="hl">퀴즈풀기</span></a>
 </div></nav>
 
 <main class="wrap">
@@ -194,26 +196,28 @@ const poses=[
 ["Warrior II","전사 2 자세",[["Open your arms to a T, and open your hips too.","팔을 T자로 벌리고 골반도 옆으로 열어요."],["Look over your front hand.","앞손 너머를 봐요."]]],
 ["Reverse warrior","리버스 워리어",[["Lift your front hand up to the sky, and place your back hand on your back leg.","앞손은 하늘로 들어 올리고, 뒷손은 뒷다리에 둬요."]]],
 ["Staff pose","",[["Bring your legs together, and place your hands next to your hips.","다리를 모으고, 손은 엉덩이 옆에 둬요."]]],
-["Head-to-knee pose","자누 시르사아사나",[["Place your right foot on the inside of your left thigh.","오른발을 왼 허벅지 안쪽에 붙여요."],["You can hold your foot or your knee.","발이나 무릎을 잡아도 돼요."]]],
+["Head-to-knee pose","자누 시르사아사나",[["Place your right foot on the inside of your left thigh.","오른발을 왼 허벅지 안쪽에 붙여요."],["Hold your foot if you can. Or place your hands on your shin.","할 수 있으면 발을 잡고, 아니면 손을 정강이에 올려 둬요."],["Bring your belly to your thigh.","배를 허벅지 가까이 가져가요."]]],
 ["Half bound lotus forward fold","",[["Place your foot on your thigh.","발을 허벅지 위에 올려요."],["Hold your toe if you can. Or place your hand on your lower back.","할 수 있으면 등 뒤로 돌린 손으로 발가락을 잡고, 아니면 손을 허리 뒤에 둬요."]]],
 ["Seated twist","앉아서 비틀기",[["Sit tall, and exhale, twist.","길게 앉아서, 내쉬며 비틀어요."],["You can look back over your shoulder.","어깨 너머로 뒤를 봐도 돼요."]]],
 ["Fire log pose","장작 자세",[["Move your left shin parallel to the top of your mat.","왼 정강이를 매트 앞쪽 끝과 나란하게 둬요."],["Stack your right shin on top of your left shin.","오른 정강이를 왼 정강이 위에 포개요."]]],
 ["Superman pose","슈퍼맨 자세",[["Inhale, lift your arms and legs.","들이마시며 팔다리를 들어 올려요."]]],
+["Prone twist","엎드려 비틀기",[["Open your arms to a T.","팔을 T자로 벌려요."],["Bend your right knee, and place your right foot over your left leg.","오른 무릎을 굽혀, 오른발을 왼다리 너머로 보내요."],["Rest your left ear on the mat.","왼쪽 귀를 매트에 대요."]]],
 ["Bridge pose","브릿지",[["Inhale, hips up. Exhale, down.","들이마시며 엉덩이를 위로, 내쉬며 내려와요."]]],
-["Plow pose","쟁기 자세",[["Support your back with your hands.","손으로 허리를 받쳐요."]]]
+["Plow pose","쟁기 자세",[["Slowly bring your legs over your head.","천천히 다리를 머리 뒤로 넘겨요."],["Keep your neck still.","목은 움직이지 않고 그대로 둬요."],["You can support your back with your hands.","손으로 허리를 받쳐도 돼요."],["If your toes touch the mat, straighten your arms and interlace your fingers.","발끝이 바닥에 닿으면 양팔을 쭉 펴고 깍지를 껴요."]]],
+["Shoulder stand","어깨서기",[["If you can, support your back and lift your legs up into shoulder stand.","할 수 있으면 허리를 받치고 다리를 들어 올려 어깨서기로 가요."],["Try to move both legs together.","양다리를 한 번에 같이 움직여 봐요."]]]
 ];
 const signals=[
 ["Inhale · Breathe in","숨을 들이마셔요"],["Exhale · Breathe out","숨을 내쉬어요"],["Keep breathing","계속 숨 쉬어요"],["Stay here","이 자세에 머물러요"],
 ["Three, two, one","셋, 둘, 하나 (곧 다음 동작으로 넘어가요)"],["Catch your breath","숨을 골라요"],["Come back to the center","가운데로 돌아와요"],["Now, the opposite side","이제 반대쪽"],["Go through your vinyasa","빈야사 흐름을 한 번 해요: 플랭크 → 바닥으로 내려가기 → 업독(코브라) → 다운독"],
-["Option to ~ · If you can · Up to you","~해도 돼요 · 할 수 있으면 · 원하는 대로 해요"],["Almost there. You can do it.","거의 다 왔어요. 할 수 있어요."],["Good job","잘했어요"]];
+["Option to ~ · If you can · Up to you","~해도 돼요 · 할 수 있으면 · 원하는 대로 해요"]];
 const words=[
-["몸",[["spine","척추"],["hips","골반, 엉덩이"],["shoulders","어깨"],["ears","귀"],["wrists","손목"],["knees","무릎"],["thigh","허벅지"],["shin","정강이"],["ankles","발목"],["toes","발가락"],["belly","배"],["back","등"]]],
-["방향·위치",[["forward","앞으로"],["back","뒤로"],["up","위로"],["down","아래로"],["to the side","옆으로"],["behind you","몸 뒤에"],["between your hands","양손 사이에"],["over","~ 위에"],["under","~ 밑으로"],["inside","안쪽"],["the top of your mat","매트 앞쪽"]]],
-["동작",[["place","두다, 올려놓다"],["reach","뻗다"],["bend","굽히다"],["straighten","곧게 펴다"],["lift","들어 올리다"],["lower","내리다"],["press","누르다"],["tuck","(발가락을) 세우다, 집어넣다"],["twist","비틀다"],["fold","접다"],["stack","겹쳐 쌓다"],["rest","(바닥에) 대고 쉬다"],["lengthen","길게 늘이다"],["relax","힘을 빼다"],["thread","꿰다"],["hinge","(고관절에서) 접다"],["shift","옮기다"]]],
-["상태",[["flat","평평한"],["level","높이가 같은"],["comfortable","편안한"],["natural","자연스러운"]]]];
+["몸",[["spine","척추"],["hips","골반, 엉덩이"],["wrists","손목"],["knees","무릎"],["thigh","허벅지"],["shin","정강이"],["ankles","발목"],["toes","발가락"],["belly","배"],["back","등"],["foot / feet","발"],["weight","체중, 무게"]]],
+["방향·위치",[["forward","앞으로"],["to the side","옆으로"],["behind you","몸 뒤에"],["between your hands","양손 사이에"],["over","~ 위에"],["under","~ 밑으로"],["inside","안쪽"],["the top of your mat","매트 앞쪽"],["front","앞의 (앞다리·앞손)"],["next to","~ 옆에"],["together","모아서, 함께"],["parallel","나란하게"],["away","멀리"]]],
+["동작",[["place","두다, 올려놓다"],["reach","뻗다"],["bend","굽히다"],["straighten","곧게 펴다"],["lift","들어 올리다"],["lower","내리다"],["press","누르다"],["tuck","(발가락을) 세우다, 집어넣다"],["twist","비틀다"],["fold","접다"],["stack","겹쳐 쌓다"],["rest","(바닥에) 대고 쉬다"],["lengthen","길게 늘이다"],["relax","힘을 빼다"],["thread","꿰다"],["interlace","깍지 끼다"],["support","받치다"],["hinge","(고관절에서) 접다"],["shift","(무게를) 옮기다"],["bring","가져오다"],["keep","유지하다"],["open","열다, 벌리다"],["hold","잡다"],["step","(발을) 내딛다"],["drop","(바닥에) 내려놓다"],["hug","껴안다, 당기다"],["square","(정면을 보게) 맞추다"]]],
+["상태·방법",[["flat","평평한"],["level","높이가 같은"],["comfortable","편안한"],["natural","자연스러운"],["tall","곧고 길게"],["still","가만히"],["slowly","천천히"],["a little","살짝, 조금"],["both","둘 다, 양쪽"]]]];
 const patterns=[
 ["Place A on B","A를 B에 두다",["Place your hands on your knees.","손을 무릎 위에 올려요."],["Place your bag on the chair.","가방은 의자에 두세요."]],
-["Bring A to B","A를 B로 가져오다",["Bring your left foot to your right thigh.","왼발을 오른 허벅지 쪽으로 가져와요."],["Bring your friend to class next time.","다음에는 친구도 데려오세요."]],
+["Bring A to B","A를 B로 가져오다",["Bring your belly to your thigh.","배를 허벅지 가까이 가져가요."],["Bring your friend to class next time.","다음에는 친구도 데려오세요."]],
 ["Move A away from B","A를 B에서 멀어지게 하다",["Move your shoulders away from your ears.","어깨를 귀에서 멀리 내려요."],["Move the chair away from the door.","의자를 문에서 떨어뜨려 놓으세요."]],
 ["Reach A + 방향","A를 ~쪽으로 뻗다",["Reach your left hand forward.","왼손을 앞으로 뻗어요."],["Reach your arms up and stretch.","팔을 위로 뻗어 기지개를 켜요."]],
 ["Keep A + 상태","A를 ~하게 유지하다",["Keep your back flat.","등을 평평하게 유지해요."],["Keep the window open.","창문을 열어 두세요."]],
@@ -221,11 +225,16 @@ const patterns=[
 ["Make circles with A","A로 원을 그리다",["Make circles with your ankles.","발목을 돌려요."],["Make circles with your shoulders after work.","퇴근하고 어깨를 돌려 보세요."]],
 ["You can ~ / Option to ~","~해도 돼요 / ~하는 방법도 있어요",["You can bend your knees.","무릎은 굽혀도 돼요."],["You can sit anywhere.","아무 데나 앉으셔도 돼요."]],
 ["A is more important than B","A가 B보다 더 중요해요",["Lengthening your spine is more important than straightening your legs.","다리를 펴는 것보다 척추를 길게 펴는 게 더 중요해요."],["Sleep is more important than coffee.","커피보다 잠이 더 중요해요."]],
-["Notice how ~","어떤지 느껴 보다",["Notice how you're breathing today.","오늘 내 호흡이 어떤지 느껴 봐요."],["Notice how you feel after a walk.","산책하고 나서 기분이 어떤지 느껴 봐요."]]];
+["Notice how ~","어떤지 느껴 보다",["Notice how you're breathing today.","오늘 내 호흡이 어떤지 느껴 봐요."],["Notice how you feel after a walk.","산책하고 나서 기분이 어떤지 느껴 봐요."]],
+["Lift A up","A를 들어 올리다",["Tuck your toes and lift your hips up.","발가락을 세우고 엉덩이를 들어 올려요."],["Lift the box up carefully.","상자를 조심해서 들어 올리세요."]],
+["Rest A on B","A를 B에 대고 쉬다",["Rest your left shoulder on the mat.","왼쪽 어깨를 매트에 대고 쉬어요."],["Rest your head on the pillow.","베개에 머리를 대고 쉬세요."]],
+["A if you can. Or B.","할 수 있으면 A, 아니면 B",["Hold your toe if you can. Or place your hand on your lower back.","할 수 있으면 발가락을 잡고, 아니면 손을 허리 뒤에 둬요."],["Come early if you can. Or just text me.","가능하면 일찍 와요. 아니면 문자만 줘요."]],
+["Step A + 방향","A(발)를 ~쪽으로 옮겨 딛다",["Step your right foot between your hands.","오른발을 양손 사이로 옮겨 딛어요."],["Step back from the door, please.","문에서 한 걸음 물러나 주세요."]],
+["Look + 방향","~쪽을 보다",["Look over your front hand.","앞손 너머를 봐요."],["Look over your shoulder before you change lanes.","차선을 바꾸기 전에 어깨 너머로 확인하세요."]]];
 const fills=[
 ["Place your hands ___ your knees.","on",["on","at","in"],"손을 무릎 위에 올려요."],
 ["Place your bag ___ the chair.","on",["on","to","with"],"가방은 의자에 두세요."],
-["Bring your left foot ___ your right thigh.","to",["to","at","of"],"왼발을 오른 허벅지 쪽으로 가져와요."],
+["Bring your belly ___ your thigh.","to",["to","at","of"],"배를 허벅지 가까이 가져가요."],
 ["Move your shoulders ___ from your ears.","away",["away","out","off"],"어깨를 귀에서 멀리 내려요."],
 ["Move the chair away ___ the door.","from",["from","of","to"],"의자를 문에서 떨어뜨려 놓으세요."],
 ["Reach your left hand ___.","forward",["forward","front","ahead of"],"왼손을 앞으로 뻗어요."],
@@ -238,7 +247,12 @@ const fills=[
 ["Sleep is more important ___ coffee.","than",["than","then","that"],"커피보다 잠이 더 중요해요."],
 ["Notice ___ you're breathing today.","how",["how","what","who"],"오늘 내 호흡이 어떤지 느껴 봐요."],
 ["___ your toes and lift your hips up.","Tuck",["Tuck","Put","Make"],"발가락을 세우고 엉덩이를 들어 올려요."],
-["Step your right foot ___ your hands.","between",["between","among","under"],"오른발을 양손 사이로 가져와요."]];
+["Step your right foot ___ your hands.","between",["between","among","under"],"오른발을 양손 사이로 가져와요."],
+["Lift your hips ___.","up",["up","at","in"],"엉덩이를 들어 올려요."],
+["Rest your left ear ___ the mat.","on",["on","at","to"],"왼쪽 귀를 매트에 대요."],
+["Hold your toe ___ you can.","if",["if","so","or"],"할 수 있으면 발가락을 잡아요."],
+["Step ___ to plank pose.","back",["back","front","behind"],"발을 뒤로 보내 플랭크 자세로 가요."],
+["Look ___ your front hand.","over",["over","after","of"],"앞손 너머를 봐요."]];
 
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -265,7 +279,9 @@ const FIG={
 "Fire log pose":{l:[[34,73,82,73],[38,65,86,65],[60,64,60,34],[58,38,44,62],[62,38,76,62]],h:[60,25]},
 "Superman pose":{l:[[38,66,72,71],[72,71,110,62],[38,65,6,52]],h:[27,68]},
 "Bridge pose":{l:[[26,72,62,44],[62,44,86,40,90,74],[28,74,70,74]],h:[16,70]},
-"Plow pose":{l:[[70,72,72,36],[72,36,24,73],[70,74,88,74,78,52]],h:[56,69]}
+"Plow pose":{l:[[70,72,72,36],[72,36,24,73],[70,74,88,74,78,52]],h:[56,69]},
+"Shoulder stand":{l:[[70,72,72,38],[72,38,74,4],[70,74,88,74,78,52]],h:[56,69]},
+"Prone twist":{l:[[24,72,66,72],[66,72,108,73],[66,70,84,52,66,40]],h:[14,69]}
 };
 function fig(name){const f=FIG[name];if(!f)return "";
  const pl=(f.l||[]).map(a=>`<polyline points="${a.join(" ")}"/>`).join("");
