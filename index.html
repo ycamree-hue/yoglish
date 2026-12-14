@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lily쌤의 기초 빈야사 교재</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#161312);--ink:light-dark(#1f1a17,#f3eeea);--mute:light-dark(#6b625d,#b3aaa4);--clay:light-dark(#d4512d,#b8442a);--sand:light-dark(#fcebe3,#2b201c);--teal:light-dark(#0b7a72,#52c4b9);--line:light-dark(#efe7e2,#2e2724);--ok:light-dark(#0b7a72,#52c4b9);--no:light-dark(#c0392b,#ff8a7a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+.wrap{max-width:760px;margin:0 auto;padding-inline:max(16px,4vw)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--clay);color:#fff;padding-block:28px 24px}
+header small{font-size:15px;opacity:.9}
+header h1{font-size:clamp(34px,7vw,48px);line-height:1.05;margin:6px 0 10px;font-weight:600}
+header p{margin:0;font-size:16px;max-width:36em}
+</style>
+<header>
+  <div class="wrap">
+    <small>Yoglish · 1~4회차</small>
+    <h1>Lily쌤의 기초 빈야사 교재</h1>
+  </div>
+</header>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;display:block;padding:12px 12px;min-height:44px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+nav a[aria-current=page]{color:var(--ink);border-color:var(--clay)}
+main{padding-block:22px 48px}
+.view[hidden]{display:none}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px}
+h3{font-size:18px;line-height:1.3;margin:0}
+.lead{color:var(--mute);margin:0 0 18px}
+.next{display:inline-flex;align-items:center;min-height:44px;margin-top:24px;padding:0 18px;border-radius:22px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:600}
+.en{margin:0;font-weight:600;font-size:16px;line-height:1.4}
+.ko{margin:1px 0 0;color:var(--mute);font-size:15px}
+</style>
+<nav><div class="wrap">
+  <a href="#poses" data-v="poses">자세</a>
+  <a href="#signals" data-v="signals">이 말이 들리면</a>
+  <a href="#words" data-v="words">단어</a>
+  <a href="#patterns" data-v="patterns">구문</a>
+  <a href="#quiz" data-v="quiz">퀴즈풀기</a>
+</div></nav>
+
+<main class="wrap">
+
+<style>
+.pose{display:grid;gap:14px}
+.pc{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pc .top{display:flex;align-items:center;gap:14px;margin-bottom:10px}
+.pc h3{font-size:19px}
+.fig{width:126px;height:84px;flex:none}
+.fig .mat{stroke:var(--clay);stroke-width:3;stroke-linecap:round;opacity:.35}
+.fig .body{fill:none;stroke:var(--ink);stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.fig .body circle{fill:var(--ink);stroke:none}
+.pc ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.pc li{border-left:3px solid var(--sand);padding-left:10px}
+.note{background:var(--sand);border-radius:14px;padding:14px 16px;margin-bottom:18px;font-size:15px}
+</style>
+<section class="view" id="v-poses">
+  <h2>자세</h2>
+  <p class="lead">자세 이름과, 그 자세에서 나오는 핵심 문장이에요.</p>
+  <div class="pose" id="poses"></div>
+  <a class="next" href="#signals">다음: 이 말이 들리면</a>
+</section>
+
+<style>
+.sig{display:grid;gap:10px}
+.sig div{display:grid;grid-template-columns:minmax(0,1fr);border-bottom:1px solid var(--line);padding:10px 0}
+.sig b{font-size:18px}
+.sig span{color:var(--mute)}
+@media(min-width:620px){.sig div{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:baseline;gap:16px}}
+</style>
+<section class="view" id="v-signals" hidden>
+  <h2>이 말이 들리면</h2>
+  <p class="lead">수업 중에 계속 반복되는 말이에요. 이것만 알아들어도 따라오기 훨씬 편해요.</p>
+  <div class="sig" id="signals"></div>
+  <a class="next" href="#words">다음: 단어</a>
+</section>
+
+<style>
+.wg{margin-bottom:22px}
+.wg h3{padding-bottom:6px;border-bottom:2px solid var(--ink);margin-bottom:6px}
+.wl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:0 18px}
+.wl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.wl b{font-weight:600}.wl span{color:var(--mute);text-align:right}
+.quiz{border:2px solid var(--ink);border-radius:18px;padding:20px 18px;margin-top:10px}
+.qmeta{font-size:14px;color:var(--mute);margin-bottom:6px}
+.qq{font-size:22px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.qko{color:var(--mute);margin-bottom:14px;min-height:1.5em}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:10px 14px;min-height:48px;font-size:17px}
+.opt.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg));font-weight:600}
+.opt.no{border-color:var(--no);background:color-mix(in srgb,var(--no) 12%,var(--bg))}
+.qfb{min-height:1.6em;margin-top:12px;font-size:15px}
+.qrow{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.btn{border:1px solid var(--line);background:var(--bg);border-radius:22px;padding:0 18px;min-height:44px;font-weight:600}
+.btn.pri{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn[hidden]{display:none}
+.bar{height:8px;background:var(--line);border-radius:4px;margin-top:16px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);width:0}
+</style>
+<section class="view" id="v-words" hidden>
+  <h2>단어</h2>
+  <p class="lead">수업 문장에 나오는 단어예요.</p>
+  <div id="words"></div>
+  <a class="next" href="#patterns">다음: 구문</a>
+</section>
+
+<style>
+.pt{display:grid;gap:14px}
+.pp{border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+.pp .form{font-size:20px;font-weight:600;line-height:1.3}
+.pp .mean{color:var(--clay);font-weight:600;margin:2px 0 12px}
+.pp dl{margin:0;display:grid;gap:10px}
+.pp dt{font-size:13px;color:var(--mute);margin-bottom:2px}
+.pp dd{margin:0}
+</style>
+<section class="view" id="v-patterns" hidden>
+  <h2>구문</h2>
+  <p class="lead">수업 문장에 들어 있는 틀이에요. 틀만 알면 단어를 바꿔서 일상 회화에도 바로 쓸 수 있어요.</p>
+  <div class="pt" id="patterns"></div>
+  <a class="next" href="#quiz">다음: 퀴즈풀기</a>
+</section>
+
+<style>
+#v-quiz h2{margin-bottom:16px}
+.pick{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.pick[hidden],.quiz[hidden]{display:none}
+.pk{display:grid;gap:4px;text-align:left;border:2px solid var(--ink);background:var(--bg);border-radius:18px;padding:18px;min-height:96px}
+.pk b{font-size:20px}
+.pk span{color:var(--mute);font-size:15px}
+.pk:hover{background:var(--sand)}
+.quiz{scroll-margin-top:64px}
+.qtop{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.qtop .qmeta{margin:0}
+.quit{border:0;background:none;color:var(--mute);font-size:14px;min-height:44px;padding:0 4px;text-decoration:underline}
+.logh{margin-top:36px;padding-bottom:6px;border-bottom:2px solid var(--ink)}
+.sum{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 4px}
+.sum div{background:var(--sand);border-radius:12px;padding:8px 12px;font-size:15px}
+.lg{list-style:none;margin:0;padding:0}
+.lg li{border-bottom:1px solid var(--line);padding:10px 0}
+.lg .row{display:flex;justify-content:space-between;gap:10px}
+.lg .sc{font-weight:600;flex:none}
+.lg .wr{color:var(--mute);font-size:14px;margin-top:3px}
+.lg .wr span{display:block}
+.empty,.store{color:var(--mute);font-size:14px;margin:12px 0 0}
+</style>
+<section class="view" id="v-quiz" hidden>
+  <h2>퀴즈풀기</h2>
+  <div class="pick" id="pick">
+    <button class="pk" data-t="word"><b>단어 퀴즈</b><span>영어 단어를 보고 뜻 고르기 · 10문제</span></button>
+    <button class="pk" data-t="fill"><b>문장 완성</b><span>구문 틀로 빈칸 채우기 · 10문제</span></button>
+  </div>
+  <div class="quiz" id="qz" hidden></div>
+  <h3 class="logh">내 기록</h3>
+  <div id="log"></div>
+</section>
+
+</main>
+
+<style>
+footer{color:var(--mute);font-size:14px;padding-block:0 40px}
+</style>
+<footer class="wrap">© Lily · Yoglish 수강생 전용 · 무단 배포 금지</footer>
+
+<script>
+{
+const poses=[
+["Tabletop position","테이블 자세",[["Stack your shoulders over your wrists, and your hips over your knees.","어깨는 손목 위에, 골반은 무릎 위에."],["Hug your belly in. Keep your back flat.","배를 당겨 코어에 힘을 주고, 등은 평평하게."]]],
+["Bird dog","팔다리 들기",[["Reach your right leg back and your left arm forward.","오른다리는 뒤로, 왼팔은 앞으로 뻗어요."],["Level your hips.","양쪽 골반 높이를 똑같이 맞춰요."]]],
+["Thread the needle","바늘꿰기",[["Thread your left arm under your right arm.","왼팔을 오른팔 아래로 꿰어 넣어요."],["Rest your left shoulder on the mat.","왼쪽 어깨를 매트에 내려놓아요."]]],
+["Child's pose","아기 자세",[["Catch your breath.","숨을 골라요."]]],
+["Downward dog","다운독",[["Tuck your toes and lift your hips up.","발가락을 세우고 엉덩이를 들어 올려요."],["Lengthening your spine is more important than straightening your legs.","다리를 펴는 것보다 척추를 길게 펴는 게 더 중요해요."]]],
+["Halfway up","반 들어올리기",[["Look forward and lengthen your spine.","앞을 보고 척추를 길게 펴요."],["Shift your weight a little forward.","무게를 살짝 앞으로 옮겨요."]]],
+["Forward fold","전굴",[["Hinge from your hips.","고관절에서부터 접어요."],["You can bend your knees.","무릎은 굽혀도 돼요."]]],
+["Plank pose","플랭크",[["Stack your shoulders over your wrists.","어깨를 손목 위에 둬요."],["Option to drop your knees down.","무릎을 내려도 돼요."]]],
+["Cobra · Upward dog","코브라 · 업독",[["Move your shoulders away from your ears.","어깨를 귀에서 멀리 내려요."]]],
+["Chair pose","의자 자세",[["Bend your knees and reach your arms up.","무릎을 굽히고 팔을 위로 뻗어요."]]],
+["Warrior I","전사 1 자세",[["Bend your front knee.","앞무릎을 굽혀요."],["Square your hips.","양쪽 골반이 정면을 보게 맞춰요."]]],
+["Warrior II","전사 2 자세",[["Open your arms to T, and open your hips too.","팔을 T자로 벌리고 골반도 옆으로 열어요."],["Look over your front hand.","앞손 너머를 봐요."]]],
+["Reverse warrior","리버스 워리어",[["Reach your front arm up, and place your back hand on your back leg.","앞팔은 위로 뻗고, 뒷손은 뒷다리에 둬요."]]],
+["Staff pose","",[["Sit with your legs together, and place your hands next to your hips.","다리를 모아 앉고, 손은 엉덩이 옆에 둬요."]]],
+["Head-to-knee pose","자누 시르사아사나",[["Place your right foot on the inside of your left thigh.","오른발을 왼 허벅지 안쪽에 붙여요."],["Bring your belly to your thigh.","배를 허벅지 가까이 가져가요."]]],
+["Half lotus forward fold","아르다 받다",[["Place your foot on your thigh.","발을 허벅지 위에 올려요."],["Reach your arm behind your back, and hold your toe.","팔을 등 뒤로 돌려 발가락을 잡아요."]]],
+["Seated twist","앉아서 비틀기",[["Sit tall, and exhale, twist.","길게 앉아서, 내쉬며 비틀어요."],["You can look back over your shoulder.","어깨 너머로 뒤를 봐도 돼요."]]],
+["Fire log pose","장작 자세",[["Stack your right shin on top of your left shin.","오른 정강이를 왼 정강이 위에 포개요."]]],
+["Superman pose","슈퍼맨 자세",[["Inhale, lift your arms and legs.","들이마시며 팔다리를 들어 올려요."]]],
+["Bridge pose","브릿지",[["Inhale, hips up. Exhale, down.","들이마시며 엉덩이를 위로, 내쉬며 내려와요."]]],
+["Plow pose","쟁기 자세",[["Support your back with your hands.","손으로 허리를 받쳐요."]]]
+];
+const signals=[
+["Inhale · Breathe in","숨을 들이마셔요"],["Exhale · Breathe out","숨을 내쉬어요"],["Keep breathing","계속 숨 쉬어요"],["Stay here","이 자세에 머물러요"],
+["Three, two, one","곧 다음 동작으로 넘어가요"],["Catch your breath","숨을 골라요"],["Come back to the center","가운데로 돌아와요"],["Now, the opposite side","이제 반대쪽"],["Go through your vinyasa","빈야사 흐름을 한 번 해요: 플랭크 → 바닥으로 내려가기 → 업독(코브라) → 다운독"],
+["Option to ~ · If you can · Up to you","할 수 있는 만큼 골라요"],["Almost there. You can do it.","거의 다 왔어요. 할 수 있어요."],["Good job","잘했어요"]];
+const words=[
+["몸",[["spine","척추"],["hips","골반, 엉덩이"],["shoulders","어깨"],["ears","귀"],["wrists","손목"],["knees","무릎"],["thigh","허벅지"],["shin","정강이"],["ankles","발목"],["toes","발가락"],["belly","배"],["back","등"]]],
+["방향·위치",[["forward","앞으로"],["back","뒤로"],["up","위로"],["down","아래로"],["to the side","옆으로"],["behind you","몸 뒤에"],["between your hands","양손 사이에"],["over","위에 겹쳐"],["under","아래로"],["inside","안쪽"],["the top of your mat","매트 앞쪽"]]],
+["동작",[["place","두다, 올려놓다"],["reach","뻗다"],["bend","굽히다"],["straighten","곧게 펴다"],["lift","들어 올리다"],["lower","내리다"],["press","누르다"],["tuck","세우다, 말아 넣다"],["twist","비틀다"],["fold","접다"],["stack","겹쳐 쌓다"],["rest","내려놓다"],["lengthen","길게 늘이다"],["relax","힘을 빼다"],["thread","꿰다"],["hinge","경첩처럼 접다"],["shift","옮기다"]]],
+["상태",[["flat","평평한"],["level","높이가 같은"],["comfortable","편안한"],["natural","자연스러운"]]]];
+const patterns=[
+["Place A on B","A를 B에 두다",["Place your hands on your knees.","손을 무릎 위에 올려요."],["Place your bag on the chair.","가방은 의자에 두세요."]],
+["Bring A to B","A를 B로 가져오다",["Bring your belly to your thigh.","배를 허벅지 가까이 가져가요."],["Bring your friend to class next time.","다음에는 친구도 데려오세요."]],
+["Move A away from B","A를 B에서 멀어지게 하다",["Move your shoulders away from your ears.","어깨를 귀에서 멀리 내려요."],["Move the chair away from the door.","의자를 문에서 떨어뜨려 놓으세요."]],
+["Reach A + 방향","A를 ~쪽으로 뻗다",["Reach your left arm forward.","왼팔을 앞으로 뻗어요."],["Reach your arms up and stretch.","팔을 위로 뻗어 기지개를 켜요."]],
+["Keep A + 상태","A를 ~하게 유지하다",["Keep your back flat.","등을 평평하게 유지해요."],["Keep the window open.","창문을 열어 두세요."]],
+["Stack A over B","A를 B 위에 겹쳐 놓다",["Stack your shoulders over your wrists.","어깨를 손목 위에 둬요."],["Stack the plates on the table.","접시를 식탁 위에 쌓아 두세요."]],
+["Make circles with A","A로 원을 그리다",["Make circles with your ankles.","발목을 돌려요."],["Make circles with your shoulders after work.","퇴근하고 어깨를 돌려 보세요."]],
+["You can ~ / Option to ~","~해도 돼요 / ~하는 방법도 있어요",["You can bend your knees.","무릎은 굽혀도 돼요."],["You can sit anywhere.","아무 데나 앉으셔도 돼요."]],
+["A is more important than B","A가 B보다 더 중요해요",["Lengthening your spine is more important than straightening your legs.","다리를 펴는 것보다 척추를 길게 펴는 게 더 중요해요."],["Sleep is more important than coffee.","커피보다 잠이 더 중요해요."]],
+["Notice how ~","어떤지 느껴 보다",["Notice how you're breathing today.","오늘 내 호흡이 어떤지 느껴 봐요."],["Notice how you feel after a walk.","산책하고 나서 기분이 어떤지 느껴 봐요."]]];
+const fills=[
+["Place your hands ___ your knees.","on",["on","at","in"],"손을 무릎 위에 올려요."],
+["Place your bag ___ the chair.","on",["on","to","with"],"가방은 의자에 두세요."],
+["Bring your belly ___ your thigh.","to",["to","at","on"],"배를 허벅지 가까이 가져가요."],
+["Move your shoulders ___ from your ears.","away",["away","out","off"],"어깨를 귀에서 멀리 내려요."],
+["Move the chair away ___ the door.","from",["from","of","to"],"의자를 문에서 떨어뜨려 놓으세요."],
+["Reach your left arm ___.","forward",["forward","front","ahead of"],"왼팔을 앞으로 뻗어요."],
+["Keep your back ___.","flat",["flat","flatly","flats"],"등을 평평하게 유지해요."],
+["Keep the window ___.","open",["open","opens","opening"],"창문을 열어 두세요."],
+["Stack your shoulders ___ your wrists.","over",["over","under","between"],"어깨를 손목 위에 둬요."],
+["Make ___ with your ankles.","circles",["circles","circle","round"],"발목을 돌려요."],
+["You ___ bend your knees.","can",["can","are","do"],"무릎은 굽혀도 돼요."],
+["Option ___ drop your knees down.","to",["to","for","of"],"무릎을 내려도 돼요."],
+["Sleep is more important ___ coffee.","than",["than","then","that"],"커피보다 잠이 더 중요해요."],
+["Notice ___ you're breathing today.","how",["how","what","who"],"오늘 내 호흡이 어떤지 느껴 봐요."],
+["___ your toes and lift your hips up.","Tuck",["Tuck","Put","Make"],"발가락을 세우고 엉덩이를 들어 올려요."],
+["Step your right foot ___ your hands.","between",["between","among","under"],"오른발을 양손 사이로 가져와요."]];
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+const FIG={
+"Tabletop position":{l:[[28,74,30,46],[30,46,78,46],[78,46,78,74,104,74]],h:[19,47]},
+"Bird dog":{l:[[30,74,32,46],[32,46,76,46],[76,46,76,74,98,74],[76,46,112,40],[32,46,4,32]],h:[20,50]},
+"Thread the needle":{l:[[82,46,82,74,106,74],[82,46,44,68],[52,64,60,74],[48,72,8,74]],h:[30,64]},
+"Child's pose":{l:[[88,62,64,71],[64,72,94,73],[48,67,16,72]],c:["M88 60 Q72 48 50 64"],h:[42,66]},
+"Downward dog":{l:[[20,73,38,46],[38,46,62,22],[62,22,92,73]],h:[35,56]},
+"Halfway up":{l:[[64,74,66,40],[66,40,32,38],[34,41,58,62]],h:[22,35]},
+"Forward fold":{l:[[64,74,64,38],[64,38,56,60],[57,57,42,74]],h:[54,68]},
+"Plank pose":{l:[[30,74,30,46],[30,46,106,72]],h:[19,44]},
+"Cobra · Upward dog":{l:[[106,73,62,68],[62,68,38,42],[38,42,40,74]],h:[31,32]},
+"Chair pose":{l:[[44,74,56,74,40,52,66,50],[66,50,53,22],[53,22,49,2]],h:[43,17]},
+"Warrior I":{l:[[26,74,28,50,56,46],[56,46,100,74],[56,46,56,21],[53,21,49,2]],h:[60,13]},
+"Warrior II":{l:[[60,19,60,44],[22,25,98,25],[60,44,34,50,30,73],[60,44,96,73]],h:[60,12]},
+"Reverse warrior":{l:[[60,44,34,50,30,73],[60,44,96,73],[60,44,68,24],[65,25,67,2],[69,27,84,60]],h:[76,18]},
+"Staff pose":{l:[[80,72,22,72],[80,72,80,40],[81,44,88,72]],h:[80,31]},
+"Head-to-knee pose":{l:[[70,72,18,72],[70,72,98,70,76,74],[70,71,44,56],[44,57,20,67]],h:[36,58]},
+"Half lotus forward fold":{l:[[84,72,22,72],[84,70,62,40],[62,44,30,66],[65,43,84,50,92,64]],h:[56,32]},
+"Seated twist":{l:[[60,72,44,50,40,73],[60,72,94,72,72,74],[60,72,60,40],[58,44,44,52],[62,44,82,72]],h:[64,31]},
+"Fire log pose":{l:[[34,73,82,73],[38,65,86,65],[60,64,60,34],[58,38,44,62],[62,38,76,62]],h:[60,25]},
+"Superman pose":{l:[[38,66,72,71],[72,71,110,62],[38,65,6,52]],h:[27,68]},
+"Bridge pose":{l:[[26,72,62,44],[62,44,86,40,90,74],[28,74,70,74]],h:[16,70]},
+"Plow pose":{l:[[70,72,72,36],[72,36,24,73],[70,74,88,74,78,52]],h:[56,69]}
+};
+function fig(name){const f=FIG[name];if(!f)return "";
+ const pl=(f.l||[]).map(a=>`<polyline points="${a.join(" ")}"/>`).join("");
+ const cv=(f.c||[]).map(d=>`<path d="${d}"/>`).join("");
+ return `<svg viewBox="0 0 120 80" class="fig" aria-hidden="true"><line x1="6" y1="77" x2="114" y2="77" class="mat"/><g class="body">${pl}${cv}<circle cx="${f.h[0]}" cy="${f.h[1]}" r="6.5"/></g></svg>`};
+
+$("poses").innerHTML=poses.map(p=>`<article class="pc"><div class="top">${fig(p[0])}<h3>${esc(p[0])}</h3></div><ul>${p[2].map(c=>`<li><p class="en">${esc(c[0])}</p><p class="ko">${esc(c[1])}</p></li>`).join("")}</ul></article>`).join("");
+$("signals").innerHTML=signals.map(s=>`<div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div>`).join("");
+$("words").innerHTML=words.map(g=>`<div class="wg"><h3>${esc(g[0])}</h3><div class="wl">${g[1].map(w=>`<div><b>${esc(w[0])}</b><span>${esc(w[1])}</span></div>`).join("")}</div></div>`).join("");
+$("patterns").innerHTML=patterns.map(p=>`<article class="pp"><div class="form">${esc(p[0])}</div><div class="mean">${esc(p[1])}</div><dl><div><dt>수업에서</dt><dd><p class="en">${esc(p[2][0])}</p><p class="ko">${esc(p[2][1])}</p></dd></div><div><dt>일상에서</dt><dd><p class="en">${esc(p[3][0])}</p><p class="ko">${esc(p[3][1])}</p></dd></div></dl></article>`).join("");
+
+/* quiz */
+const allWords=words.flatMap(g=>g[1]);
+const names={word:"단어 퀴즈",fill:"문장 완성"};
+const makers={
+ word:()=>shuf(allWords).slice(0,10).map(w=>{const others=shuf(allWords.filter(x=>x[1]!==w[1]&&x[0]!==w[0])).slice(0,3).map(x=>x[1]);return{q:w[0],hint:"뜻을 골라요",opts:shuf([w[1],...others]),a:w[1],label:w[0]+" = "+w[1]}}),
+ fill:()=>shuf(fills).slice(0,10).map(f=>{const full=f[0].replace("___",f[1]);return{q:f[0],hint:f[3],opts:shuf(f[2]),a:f[1],after:full,label:full}})
+};
+const qz=$("qz"),pickEl=$("pick"),logEl=$("log");
+let cur="word",qs=[],i=0,score=0,wrong=[],done=false;
+function startQuiz(t){cur=t;qs=makers[t]();i=0;score=0;wrong=[];pickEl.hidden=true;qz.hidden=false;draw();qz.scrollIntoView({block:"start"})}
+function showPick(){qz.hidden=true;pickEl.hidden=false}
+function draw(){
+ const q=qs[i];done=false;
+ qz.innerHTML=`<div class="qtop"><span class="qmeta">${names[cur]} · ${i+1} / ${qs.length}</span><button class="quit" data-a="pick">그만하기</button></div><div class="qq">${esc(q.q)}</div><div class="qko">${esc(q.hint||"")}</div><div class="opts">${q.opts.map((o,k)=>`<button class="opt" data-k="${k}">${esc(o)}</button>`).join("")}</div><div class="qfb" aria-live="polite"></div><div class="qrow"><button class="btn pri" data-a="next" hidden>${i===qs.length-1?"결과 보기":"다음"}</button></div><div class="bar"><i style="width:${i/qs.length*100}%"></i></div>`}
+function finish(){
+ addLog({t:Date.now(),type:cur,score,total:qs.length,wrong:wrong.slice()});
+ qz.innerHTML=`<div class="qmeta">${names[cur]} 결과</div><div class="qq">${score} / ${qs.length} 맞혔어요</div><div class="qko">${score===qs.length?"완벽해요!":"틀린 문제는 아래 '내 기록'에 남아 있어요."}</div><div class="qrow"><button class="btn pri" data-a="again">다시 풀기</button><button class="btn" data-a="pick">다른 퀴즈 고르기</button></div><div class="bar"><i style="width:100%"></i></div>`}
+qz.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ const a=b.dataset.a;
+ if(a==="again"){startQuiz(cur);return}
+ if(a==="pick"){showPick();return}
+ if(a==="next"){i++;if(i>=qs.length)finish();else draw();return}
+ if(b.dataset.k==null||done)return;done=true;
+ const q=qs[i],chosen=q.opts[+b.dataset.k],ok=chosen===q.a;
+ if(ok)score++;else wrong.push(q.label);
+ qz.querySelectorAll(".opt").forEach(o=>{if(o.textContent===q.a)o.classList.add("ok");else if(o===b)o.classList.add("no")});
+ qz.querySelector(".qfb").textContent=(ok?"정답! ":"정답은 "+q.a+". ")+(q.after||"");
+ qz.querySelector("[data-a=next]").hidden=false});
+pickEl.addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(b)startQuiz(b.dataset.t)});
+
+/* log: kept in this browser */
+const KEY="yoglish-1-quizlog";let memLog=[],stored=true;
+function load(){try{const v=JSON.parse(localStorage.getItem(KEY)||"[]");return Array.isArray(v)?v:[]}catch(e){stored=false;return memLog}}
+function addLog(en){const list=load();list.unshift(en);if(list.length>200)list.length=200;memLog=list;try{localStorage.setItem(KEY,JSON.stringify(list))}catch(e){stored=false}renderLog()}
+const pad=n=>String(n).padStart(2,"0");
+const fmt=t=>{const d=new Date(t);return `${d.getMonth()+1}/${d.getDate()} (${"일월화수목금토"[d.getDay()]}) ${pad(d.getHours())}:${pad(d.getMinutes())}`};
+const storeNote=()=>`<p class="store">${stored?"기록은 지금 보고 있는 휴대폰·브라우저에 저장돼요. 다른 기기에서 풀면 거기에 따로 쌓여요.":"이 화면에서는 기록이 저장되지 않아서, 페이지를 닫으면 사라져요."}</p>`;
+function renderLog(){
+ const list=load().filter(x=>x&&names[x.type]);
+ if(!list.length){logEl.innerHTML=`<p class="empty">퀴즈를 끝까지 풀면 날짜, 점수, 틀린 문제가 여기에 남아요.</p>`+storeNote();return}
+ const sum=Object.keys(names).map(t=>{const r=list.filter(x=>x.type===t);if(!r.length)return "";const best=Math.max(...r.map(x=>+x.score||0));return `<div><b>${names[t]}</b> ${r.length}번 · 최고 ${best}/${esc(r[0].total)}</div>`}).join("");
+ logEl.innerHTML=`<div class="sum">${sum}</div><ul class="lg">${list.slice(0,60).map(x=>{const w=Array.isArray(x.wrong)?x.wrong:[];return `<li><div class="row"><span>${esc(fmt(+x.t))} · ${names[x.type]}</span><span class="sc">${esc(x.score)} / ${esc(x.total)}</span></div><div class="wr">${w.length?`<span>틀린 것</span>${w.map(s=>`<span>· ${esc(s)}</span>`).join("")}`:"모두 맞혔어요"}</div></li>`}).join("")}</ul>`+storeNote()}
+renderLog();
+
+/* views */
+const views=["poses","signals","words","patterns","quiz"];
+function route(){let v=location.hash.slice(1);if(v==="complete")v="quiz";const ok=views.includes(v)?v:"poses";
+ document.querySelectorAll(".view").forEach(s=>s.hidden=s.id!=="v-"+ok);
+ document.querySelectorAll("nav a").forEach(a=>{if(a.dataset.v===ok)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ if(location.hash)window.scrollTo(0,0)}
+window.addEventListener("hashchange",route);route();
+}
+</script>
+</body>
+</html>
